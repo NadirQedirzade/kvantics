@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -100,8 +101,24 @@ export default async function ProjectDetailPage({
         </div>
       </header>
 
+      {project.image ? (
+        <div className="container-site">
+          <div className="max-w-2xl overflow-hidden rounded-2xl border border-line bg-surface">
+            <Image
+              src={project.image.src}
+              width={project.image.width}
+              height={project.image.height}
+              alt={pick(project.image.alt, locale)}
+              sizes="(min-width: 768px) 42rem, 100vw"
+              className="h-auto w-full"
+              priority
+            />
+          </div>
+        </div>
+      ) : null}
+
       {project.content?.length ? (
-        <section className="pb-24">
+        <section className={`pb-24 ${project.image ? "pt-10 md:pt-14" : ""}`}>
           <div className="container-site">
             <div className="max-w-2xl">
               {project.content.map((block, index) => {
