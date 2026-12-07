@@ -49,36 +49,52 @@ export const projects: Project[] = [
     ),
     content: [
       {
-        type: "paragraph",
-        text: tr(
-          "Mən, İsmayıl Baba, Azərbaycan Texniki Universitetinin (AzTU) Mexatronika mühəndisliyi ixtisası üzrə II kurs tələbəsiyəm. Mühəndislik, robototexnika və müasir texnologiyalara olan marağım nəticəsində SoilMate layihəsi üzərində çalışmağa başlamışam.",
-          "I am İsmayıl Baba, a second-year student of Mechatronics Engineering at Azerbaijan Technical University (AzTU). My interest in engineering, robotics, and modern technology led me to start working on the SoilMate project.",
-          "Я, İsmayıl Baba, студент II курса по специальности «Мехатроника» в Азербайджанском техническом университете (AzTU). Благодаря интересу к инженерии, робототехнике и современным технологиям я начал работу над проектом SoilMate.",
-        ),
+        type: "heading",
+        text: tr("1. Layihənin mahiyyəti və təyinatı", "1. Project essence and purpose", "1. Суть и назначение проекта"),
       },
       {
         type: "paragraph",
         text: tr(
-          "SoilMate kənd təsərrüfatında torpaq analizini daha əlçatan, operativ və texnoloji etmək məqsədilə hazırladığımız innovativ robototexnika layihəsidir. Layihənin yaradılması ideyası kənd təsərrüfatında düzgün qərarların qəbul edilməsi üçün torpaq haqqında dəqiq və vaxtında məlumat əldə etməyin vacibliyindən irəli gəlib.",
-          "SoilMate is an innovative robotics project we created to make soil analysis in agriculture more accessible, faster, and more technological. The idea behind the project grew out of the need for accurate, timely soil data to support sound decision-making in farming.",
+          "SoilMate kənd təsərrüfatında torpaq analizini daha əlçatan, operativ və texnoloji etmək məqsədilə hazırlanmış innovativ robototexnika layihəsidir. Layihənin yaradılması ideyası kənd təsərrüfatında düzgün qərarların qəbul edilməsi üçün torpaq haqqında dəqiq və vaxtında məlumat əldə etməyin vacibliyindən irəli gəlib.",
+          "SoilMate is an innovative robotics project developed to make soil analysis in agriculture more accessible, faster, and more technological. The idea behind the project grew out of the need for accurate, timely soil data to support sound decision-making in farming.",
           "SoilMate — это инновационный робототехнический проект, созданный для того, чтобы сделать анализ почвы в сельском хозяйстве более доступным, оперативным и технологичным. Идея проекта возникла из важности получения точной и своевременной информации о почве для принятия правильных решений в сельском хозяйстве.",
         ),
       },
       {
         type: "paragraph",
         text: tr(
-          "Ənənəvi torpaq analizləri, əsasən, laboratoriya şəraitində həyata keçirilir. Bu proses isə müəyyən vaxt və əlavə maliyyə tələb edir. Nəticədə fermerlər torpağın real vəziyyəti haqqında məlumatı dərhal əldə edə bilmirlər. SoilMate məhz bu problemi müasir texnologiyaların imkanlarından istifadə etməklə həll etməyə yönəlib.",
+          "Ənənəvi torpaq analizləri, əsasən, laboratoriya şəraitində həyata keçirilir. Bu proses müəyyən vaxt və əlavə maliyyə tələb edir, nəticədə fermerlər torpağın real vəziyyəti haqqında məlumatı dərhal əldə edə bilmirlər. SoilMate məhz bu problemi müasir texnologiyaların imkanlarından istifadə etməklə həll etməyə yönəlib.",
           "Traditional soil analysis is mostly carried out in laboratory conditions. This process takes time and requires additional costs, meaning farmers cannot get information about the real condition of their soil right away. SoilMate is aimed at solving exactly this problem by using the capabilities of modern technology.",
           "Традиционный анализ почвы, как правило, проводится в лабораторных условиях. Этот процесс требует времени и дополнительных затрат, из-за чего фермеры не могут сразу получить информацию о реальном состоянии почвы. SoilMate призван решить именно эту проблему, используя возможности современных технологий.",
         ),
       },
+      { type: "heading", text: tr("2. Texniki həll", "2. Technical solution", "2. Техническое решение") },
       {
         type: "paragraph",
         text: tr(
-          "Layihə çərçivəsində torpaq səthində hərəkət edə bilən, xüsusi sensorlarla təchiz olunmuş mobil robot platforması hazırlanır. Robot torpağın nəmliyini, temperaturunu, pH səviyyəsini, elektrik keçiriciliyini (EC), həmçinin əsas qida elementləri olan azot, fosfor və kalium (NPK) göstəricilərini ölçmək üçün nəzərdə tutulub.",
-          "As part of the project, we are developing a mobile robot platform that can move across the soil surface, equipped with special sensors. The robot is designed to measure soil moisture, temperature, pH level, electrical conductivity (EC), as well as the key nutrients nitrogen, phosphorus, and potassium (NPK).",
-          "В рамках проекта разрабатывается мобильная роботизированная платформа, способная передвигаться по поверхности почвы и оснащённая специальными датчиками. Робот предназначен для измерения влажности почвы, температуры, уровня pH, электропроводности (EC), а также содержания основных питательных элементов — азота, фосфора и калия (NPK).",
+          "Layihə çərçivəsində torpaq səthində hərəkət edə bilən, xüsusi sensorlarla təchiz olunmuş mobil robot platforması hazırlanır:",
+          "As part of the project, a mobile robot platform is being developed that can move across the soil surface, equipped with special sensors:",
+          "В рамках проекта разрабатывается мобильная роботизированная платформа, способная передвигаться по поверхности почвы и оснащённая специальными датчиками:",
         ),
+      },
+      {
+        type: "list",
+        items: [
+          tr(
+            "Sensor ölçmələri: torpağın nəmliyi, temperaturu, pH səviyyəsi, elektrik keçiriciliyi (EC), eləcə də əsas qida elementləri olan azot, fosfor və kalium (NPK) göstəriciləri",
+            "Sensor measurements: soil moisture, temperature, pH level, electrical conductivity (EC), as well as the key nutrients nitrogen, phosphorus, and potassium (NPK)",
+            "Показания датчиков: влажность почвы, температура, уровень pH, электропроводность (EC), а также содержание основных питательных элементов — азота, фосфора и калия (NPK)",
+          ),
+          tr(
+            "İdarəetmə: robotun həm avtonom, həm də manual idarə oluna bilməsi, bu da müxtəlif ərazi və istifadə şəraitlərinə uyğunlaşmağa imkan verir",
+            "Control: the robot supports both autonomous and manual control, allowing it to adapt to different terrains and conditions of use",
+            "Управление: робот поддерживает как автономное, так и ручное управление, что позволяет адаптироваться к различным условиям местности и эксплуатации",
+          ),
+        ],
+      },
+      {
+        type: "heading",
+        text: tr("3. Məlumatların emalı və istifadəsi", "3. Data processing and use", "3. Обработка и использование данных"),
       },
       {
         type: "paragraph",
@@ -91,41 +107,42 @@ export const projects: Project[] = [
       {
         type: "paragraph",
         text: tr(
-          "SoilMate-in əsas məqsədi yalnız torpağın göstəricilərini ölçmək deyil, həm də həmin məlumatları fermerlər üçün praktik faydaya çevirməkdir. Uzunmüddətli perspektivdə layihənin süni intellekt imkanları ilə təkmilləşdirilməsi, toplanan məlumatlar əsasında torpaq vəziyyətinin daha dərindən təhlili və fərdi tövsiyələrin hazırlanması nəzərdə tutulur.",
-          "SoilMate's main goal is not just to measure soil indicators, but to turn that data into practical value for farmers. In the long term, the project is intended to be enhanced with artificial intelligence capabilities, enabling a deeper analysis of soil conditions based on the collected data and the generation of personalized recommendations.",
-          "Главная цель SoilMate — не просто измерять показатели почвы, но и превращать эти данные в практическую пользу для фермеров. В долгосрочной перспективе предполагается развитие проекта с использованием возможностей искусственного интеллекта для более глубокого анализа состояния почвы на основе собранных данных и формирования персональных рекомендаций.",
+          "Layihənin əsas məqsədi yalnız torpağın göstəricilərini ölçmək deyil, həm də həmin məlumatları fermerlər üçün praktik faydaya çevirməkdir. Uzunmüddətli perspektivdə layihənin süni intellekt imkanları ilə təkmilləşdirilməsi, toplanan məlumatlar əsasında torpaq vəziyyətinin daha dərindən təhlili və fərdi tövsiyələrin hazırlanması nəzərdə tutulur.",
+          "The project's main goal is not just to measure soil indicators, but to turn that data into practical value for farmers. In the long term, the project is intended to be enhanced with artificial intelligence capabilities, enabling a deeper analysis of soil conditions based on the collected data and the generation of personalized recommendations.",
+          "Главная цель проекта — не просто измерять показатели почвы, но и превращать эти данные в практическую пользу для фермеров. В долгосрочной перспективе предполагается развитие проекта с использованием возможностей искусственного интеллекта для более глубокого анализа состояния почвы на основе собранных данных и формирования персональных рекомендаций.",
+        ),
+      },
+      {
+        type: "heading",
+        text: tr(
+          "4. İctimaiyyətə təqdimat və sərgilər",
+          "4. Public presentation and exhibitions",
+          "4. Презентация общественности и выставки",
         ),
       },
       {
         type: "paragraph",
         text: tr(
-          "Layihənin digər mühüm xüsusiyyətlərindən biri robotun həm avtonom, həm də manual idarəetmə imkanlarının nəzərdə tutulmasıdır. Bu, müxtəlif ərazi və istifadə şəraitlərinə uyğunlaşmağa imkan verəcək.",
-          "Another important feature of the project is that the robot is designed to support both autonomous and manual control. This will allow it to adapt to different terrains and conditions of use.",
-          "Ещё одной важной особенностью проекта является то, что робот предусматривает как автономное, так и ручное управление. Это позволит адаптироваться к различным условиям местности и эксплуатации.",
+          "SoilMate layihəsi ilkin ideyadan başlayaraq müxtəlif mərhələlərdə inkişaf etdirilib və ictimaiyyətə təqdim olunub. Layihə Caspian Agro Week sərgisində nümayiş etdirilmiş, həmçinin müxtəlif sərgilərdə, bootcamplarda və innovasiya yönümlü tədbirlərdə iştirak etmişdir. Bu tədbirlər layihənin daha geniş auditoriyaya tanıdılması, sahə üzrə mütəxəssislərlə fikir mübadiləsi aparılması və gələcək inkişaf istiqamətlərinin müəyyənləşdirilməsi baxımından mühüm təcrübə qazandırıb.",
+          "Starting from its initial idea, the SoilMate project has been developed through various stages and presented to the public. The project was showcased at the Caspian Agro Week exhibition, and has also taken part in various exhibitions, bootcamps, and innovation-focused events. These events provided valuable experience in introducing the project to a wider audience, exchanging ideas with experts in the field, and identifying future directions for development.",
+          "Проект SoilMate, начиная с первоначальной идеи, прошёл различные этапы развития и был представлен общественности. Проект демонстрировался на выставке Caspian Agro Week, а также участвовал в различных выставках, буткемпах и мероприятиях, ориентированных на инновации. Эти мероприятия дали ценный опыт в представлении проекта более широкой аудитории, обмене мнениями со специалистами в этой области и определении будущих направлений развития.",
         ),
       },
       {
         type: "paragraph",
         text: tr(
-          "SoilMate layihəsi ilkin ideyadan başlayaraq müxtəlif mərhələlərdə inkişaf etdirilib və ictimaiyyətə təqdim olunub. Layihəmizi Caspian Agro Week sərgisində nümayiş etdirmiş, həmçinin müxtəlif sərgilərdə, bootcamplarda və innovasiya yönümlü tədbirlərdə iştirak etmişik. Bu tədbirlər layihəmizin daha geniş auditoriyaya tanıdılması, sahə üzrə mütəxəssislərlə fikir mübadiləsi aparılması və gələcək inkişaf istiqamətlərinin müəyyənləşdirilməsi baxımından mühüm təcrübə qazandırıb.",
-          "Starting from its initial idea, the SoilMate project has been developed through various stages and presented to the public. We have showcased our project at the Caspian Agro Week exhibition, and have also taken part in various exhibitions, bootcamps, and innovation-focused events. These events gave us valuable experience in introducing our project to a wider audience, exchanging ideas with experts in the field, and identifying future directions for development.",
-          "Проект SoilMate, начиная с первоначальной идеи, прошёл различные этапы развития и был представлен общественности. Мы демонстрировали наш проект на выставке Caspian Agro Week, а также участвовали в различных выставках, буткемпах и мероприятиях, ориентированных на инновации. Эти мероприятия дали нам ценный опыт в представлении проекта более широкой аудитории, обмене мнениями со специалистами в этой области и определении будущих направлений развития.",
+          "Hazırda əsas diqqət SoilMate-in texniki imkanlarının təkmilləşdirilməsinə və real kənd təsərrüfatı şəraitində tətbiq oluna biləcək sistemə çevrilməsinə yönəlib.",
+          "Currently, the main focus is on improving SoilMate's technical capabilities and turning it into a system that can be applied in real agricultural conditions.",
+          "В настоящее время основное внимание направлено на совершенствование технических возможностей SoilMate и превращение его в систему, которую можно применять в реальных условиях сельского хозяйства.",
         ),
       },
+      { type: "heading", text: tr("Yekun", "Conclusion", "Заключение") },
       {
         type: "paragraph",
         text: tr(
-          "Hazırda əsas diqqətimiz SoilMate-in texniki imkanlarının təkmilləşdirilməsinə və real kənd təsərrüfatı şəraitində tətbiq oluna biləcək sistemə çevrilməsinə yönəlib.",
-          "Currently, our main focus is on improving SoilMate's technical capabilities and turning it into a system that can be applied in real agricultural conditions.",
-          "В настоящее время наше основное внимание направлено на совершенствование технических возможностей SoilMate и превращение его в систему, которую можно применять в реальных условиях сельского хозяйства.",
-        ),
-      },
-      {
-        type: "paragraph",
-        text: tr(
-          "Mənim üçün SoilMate sadəcə robototexnika layihəsi deyil. Bu, müasir mühəndislik, süni intellekt və kənd təsərrüfatını bir araya gətirərək aqrar sektorda mövcud problemlərə texnoloji həll təqdim etmək təşəbbüsüdür. Əsas hədəfimiz yerli şəraitə uyğun, fermerlərin rahatlıqla istifadə edə biləcəyi və gələcəkdə daha geniş miqyasda tətbiq oluna biləcək ağıllı torpaq analiz sisteminin yaradılmasıdır.",
-          "For me, SoilMate is not just a robotics project. It is an initiative that brings together modern engineering, artificial intelligence, and agriculture to offer a technological solution to existing problems in the agricultural sector. Our main goal is to create a smart soil analysis system suited to local conditions, easy for farmers to use, and capable of being applied on a larger scale in the future.",
-          "Для меня SoilMate — это не просто робототехнический проект. Это инициатива, объединяющая современную инженерию, искусственный интеллект и сельское хозяйство, чтобы предложить технологическое решение существующих проблем аграрного сектора. Наша главная цель — создать умную систему анализа почвы, адаптированную к местным условиям, удобную для фермеров и способную в будущем применяться в более широком масштабе.",
+          "SoilMate müasir mühəndislik, süni intellekt və kənd təsərrüfatını bir araya gətirərək aqrar sektorda mövcud problemlərə texnoloji həll təqdim etmək təşəbbüsüdür. Əsas hədəf yerli şəraitə uyğun, fermerlərin rahatlıqla istifadə edə biləcəyi və gələcəkdə daha geniş miqyasda tətbiq oluna biləcək ağıllı torpaq analiz sisteminin yaradılmasıdır.",
+          "SoilMate is an initiative that brings together modern engineering, artificial intelligence, and agriculture to offer a technological solution to existing problems in the agricultural sector. The main goal is to create a smart soil analysis system suited to local conditions, easy for farmers to use, and capable of being applied on a larger scale in the future.",
+          "SoilMate — это инициатива, объединяющая современную инженерию, искусственный интеллект и сельское хозяйство, чтобы предложить технологическое решение существующих проблем аграрного сектора. Главная цель — создать умную систему анализа почвы, адаптированную к местным условиям, удобную для фермеров и способную в будущем применяться в более широком масштабе.",
         ),
       },
     ],
@@ -246,6 +263,16 @@ export const projects: Project[] = [
     name: "M-DEF",
     category: tr("Robototexnika", "Robotics", "Робототехника"),
     status: "prototype",
+    image: {
+      src: "/images/m-def.webp",
+      width: 1020,
+      height: 803,
+      alt: tr(
+        "M-DEF mina aşkarlama sisteminin dron və yerüstü robotunu göstərən infoqrafika",
+        "Infographic showing the M-DEF mine detection system's drone and ground robot",
+        "Инфографика, показывающая дрон и наземный робот системы обнаружения мин M-DEF",
+      ),
+    },
     description: tr(
       "M-DEF təhlükəli ərazilərdə minaların daha təhlükəsiz, sürətli və dəqiq aşkarlanması, insan həyatına olan risklərin minimuma endirilməsi və minatəmizləmə əməliyyatlarına dəstək məqsədilə hazırlanmış inteqrasiya olunmuş robototexnika sistemidir.",
       "M-DEF is an integrated robotics system developed for safer, faster, and more precise mine detection in dangerous areas, minimizing risks to human life and supporting demining operations.",
@@ -390,6 +417,16 @@ export const projects: Project[] = [
     name: "MedScan AI",
     category: tr("Səhiyyə texnologiyası", "Health tech", "Технологии здравоохранения"),
     status: "prototype",
+    image: {
+      src: "/images/medscan-ai.webp",
+      width: 1170,
+      height: 922,
+      alt: tr(
+        "MedScan AI loqosu və analiz etdiyi tibbi sahələrin kolyajı",
+        "MedScan AI logo with a collage of the medical areas it analyzes",
+        "Логотип MedScan AI с коллажем медицинских направлений, которые он анализирует",
+      ),
+    },
     description: tr(
       "MedScan AI (komanda adı: ApexMİNDS) süni intellekt (Sİ) əsaslı tibbi analitika və sağlamlıq dəstəyi platformasıdır.",
       "MedScan AI (team name: ApexMINDS) is an AI-based medical analytics and health-support platform.",
@@ -538,6 +575,12 @@ export const projects: Project[] = [
     name: "AbituriyentX",
     category: tr("Təhsil texnologiyası", "Education tech", "Образовательные технологии"),
     status: "in-progress",
+    image: {
+      src: "/images/abituriyentx.webp",
+      width: 1200,
+      height: 716,
+      alt: tr("AbituriyentX loqosu", "AbituriyentX logo", "Логотип AbituriyentX"),
+    },
     description: tr(
       "AbituriyentX Azərbaycanda ali təhsil almağı hədəfləyən abituriyentlər üçün nəzərdə tutulmuş süni intellekt əsaslı təhsil və karyera yönləndirmə platformasıdır.",
       "AbituriyentX is an AI-based education and career guidance platform designed for university applicants in Azerbaijan pursuing higher education.",
