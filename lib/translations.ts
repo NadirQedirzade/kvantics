@@ -226,6 +226,8 @@ const az = {
     },
     status: { idea: "İdeya", "in-progress": "İşlənir", prototype: "Prototip", completed: "Tamamlanıb" },
     links: { github: "GitHub", demo: "Canlı demo" },
+    readMore: "Daha çox",
+    back: "Layihələrə qayıt",
   },
   events: {
     title: "Tədbirlər",
@@ -563,6 +565,8 @@ const en: Dictionary = {
     },
     status: { idea: "Idea", "in-progress": "In progress", prototype: "Prototype", completed: "Completed" },
     links: { github: "GitHub", demo: "Live demo" },
+    readMore: "Read more",
+    back: "Back to projects",
   },
   events: {
     title: "Events",
@@ -898,6 +902,8 @@ const ru: Dictionary = {
     },
     status: { idea: "Идея", "in-progress": "В разработке", prototype: "Прототип", completed: "Завершён" },
     links: { github: "GitHub", demo: "Демо" },
+    readMore: "Подробнее",
+    back: "Назад к проектам",
   },
   events: {
     title: "События",
