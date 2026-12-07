@@ -31,7 +31,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <li key={project.slug}>
-                <ProjectCard project={project} locale={locale} dict={t} newTab={a11y.newTab} />
+                <ProjectCard project={project} locale={locale} dict={t} />
               </li>
             ))}
           </ul>
