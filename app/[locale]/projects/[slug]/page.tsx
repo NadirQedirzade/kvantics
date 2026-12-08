@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { ProjectContent } from "@/components/ProjectContent";
 import { projects, type Project } from "@/data/projects";
 import { isLocale, locales, localeHref, ogLocale, type Locale } from "@/lib/i18n";
 import { pick } from "@/lib/localized";
@@ -120,39 +121,7 @@ export default async function ProjectDetailPage({
       {project.content?.length ? (
         <section className={`pb-24 ${project.image ? "pt-10 md:pt-14" : ""}`}>
           <div className="container-site">
-            <div className="max-w-2xl">
-              {project.content.map((block, index) => {
-                if (block.type === "heading") {
-                  const text = pick(block.text, locale);
-                  return block.level === 3 ? (
-                    <h3 key={index} className={`type-h3 ${index === 0 ? "" : "mt-8"}`}>
-                      {text}
-                    </h3>
-                  ) : (
-                    <h2 key={index} className={`type-h2 ${index === 0 ? "" : "mt-12"}`}>
-                      {text}
-                    </h2>
-                  );
-                }
-                if (block.type === "paragraph") {
-                  return (
-                    <p key={index} className={`type-body text-fg-2 ${index === 0 ? "" : "mt-4"}`}>
-                      {pick(block.text, locale)}
-                    </p>
-                  );
-                }
-                return (
-                  <ul key={index} className="mt-4 flex flex-col gap-3">
-                    {block.items.map((item, itemIndex) => (
-                      <li key={itemIndex} className="type-body flex gap-3 text-fg-2">
-                        <span aria-hidden="true" className="mt-[0.65em] size-1.5 shrink-0 rounded-full bg-blue-2" />
-                        <span>{pick(item, locale)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                );
-              })}
-            </div>
+            <ProjectContent blocks={project.content} locale={locale} />
           </div>
         </section>
       ) : null}
