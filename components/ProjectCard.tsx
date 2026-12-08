@@ -25,7 +25,7 @@ export function ProjectCard({
       href={localeHref(locale, `/projects/${project.slug}`)}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,background-color] duration-200 ease-out hover:border-line-strong hover:bg-elevated/60"
     >
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-elevated">
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-white p-5">
         {project.image ? (
           <Image
             src={project.image.src}
@@ -33,10 +33,10 @@ export function ProjectCard({
             height={project.image.height}
             alt={pick(project.image.alt, locale)}
             sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center bg-surface" aria-hidden="true">
+          <div className="grid h-full w-full place-items-center" aria-hidden="true">
             <LogoMark className="size-9 opacity-[0.14] grayscale" />
           </div>
         )}
