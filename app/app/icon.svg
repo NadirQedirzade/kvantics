@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .k { fill: #1d1d1f; color: #1d1d1f; }
+    @media (prefers-color-scheme: dark) { .k { fill: #f5f5f7; color: #f5f5f7; } }
+  </style>
+  <g class="k">
+    <path d="M2.56 24.96 L11.52 1.28 L11.52 10.88 Q11.52 16 7.9 19.62 Z" />
+    <line x1="30.08" y1="0.64" x2="1.92" y2="31.36" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+    <path d="M21.85 23.28 L12.8 18.56 L17.53 15.46 Q22.08 12.48 24.08 17.54 L25.17 20.29 Q27.52 26.24 21.85 23.28 Z" />
+  </g>
+</svg>
