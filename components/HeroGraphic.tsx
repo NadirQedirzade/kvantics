@@ -1,52 +1,17 @@
 /**
- * Hero artwork. A precise, single-stroke construction of the Kvantics "K",
- * presented the way a technical drawing would: one line weight, one accent
- * color used only at the joints that matter, and corner crop-marks standing
- * in for the frame rather than an illustrated scene. It draws itself once
- * on load and then holds still — no orbiting particles, no glow, no node
+ * Hero artwork. The Kvantics mark itself, held inside a set of corner
+ * crop-marks rather than an illustrated scene — the brand's own letterform
+ * is the content, not a stand-in for it. It fades and settles into place
+ * once on load, then holds still: no orbiting particles, no glow, no node
  * network. Decorative: hidden from assistive tech.
  */
-const STEM: [number, number][] = [
-  [170, 110],
-  [170, 370],
-];
-const ARM: [number, number][] = [
-  [170, 260],
-  [320, 110],
-];
-const LEG: [number, number][] = [
-  [170, 260],
-  [330, 370],
-];
-
-function pathOf(points: [number, number][]) {
-  return points.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`).join(" ");
-}
-
-/** A short perpendicular tick, the way a dimension line marks a point. */
-function Tick({ x, y, angle, d }: { x: number; y: number; angle: number; d: string }) {
-  const r = (angle * Math.PI) / 180;
-  const dx = Math.cos(r) * 11;
-  const dy = Math.sin(r) * 11;
-  return (
-    <line
-      className="hg-fade"
-      style={{ ["--d" as string]: d }}
-      x1={x - dx}
-      y1={y - dy}
-      x2={x + dx}
-      y2={y + dy}
-      stroke="var(--color-blue)"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-    />
-  );
-}
 
 /** A small corner bracket, repeated at all four corners of the frame. */
-function Corner({ x, y, rotate }: { x: number; y: number; rotate: number }) {
+function Corner({ x, y, rotate, d }: { x: number; y: number; rotate: number; d: string }) {
   return (
     <path
+      className="hg-fade"
+      style={{ ["--d" as string]: d }}
       d="M0 20 V2 Q0 0 2 0 H20"
       transform={`translate(${x} ${y}) rotate(${rotate})`}
       fill="none"
@@ -57,26 +22,30 @@ function Corner({ x, y, rotate }: { x: number; y: number; rotate: number }) {
   );
 }
 
+// The brand mark's own artwork, traced from the source logo (viewBox 0 0 305 213).
+const MARK_PATHS = [
+  "M594 1908 c-296 -277 -454 -436 -469 -471 -13 -31 -15 -105 -15 -458 l0 -422 41 59 c81 115 165 211 355 404 105 107 198 206 205 220 11 20 15 103 17 397 1 204 -2 374 -6 377 -5 3 -62 -45 -128 -106z",
+  "M1790 2007 c-19 -7 -42 -17 -52 -23 -22 -12 -679 -645 -969 -934 -129 -129 -312 -316 -405 -414 -93 -99 -189 -192 -214 -208 l-45 -29 335 3 c317 3 337 4 381 24 31 15 129 101 310 274 617 591 989 919 1354 1195 72 54 137 104 145 112 20 19 -787 19 -840 0z",
+  "M1770 976 c-74 -21 -139 -53 -226 -112 -109 -73 -113 -79 -81 -104 13 -11 157 -151 318 -311 162 -160 314 -303 339 -318 l45 -26 395 -3 c217 -2 392 -1 390 1 -3 2 -69 58 -147 125 -172 147 -362 322 -589 543 -96 94 -190 177 -215 189 -53 28 -163 36 -229 16z",
+];
+
 export function HeroGraphic({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 480 480" className={className} role="presentation" aria-hidden="true" focusable="false">
-      <Corner x={56} y={56} rotate={0} />
-      <Corner x={424} y={56} rotate={90} />
-      <Corner x={424} y={424} rotate={180} />
-      <Corner x={56} y={424} rotate={270} />
+      <Corner x={56} y={56} rotate={0} d="0.05s" />
+      <Corner x={424} y={56} rotate={90} d="0.1s" />
+      <Corner x={424} y={424} rotate={180} d="0.15s" />
+      <Corner x={56} y={424} rotate={270} d="0.2s" />
 
-      <g fill="none" stroke="var(--color-fg)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        <path className="hg-draw" style={{ ["--d" as string]: "0.05s" }} pathLength={1} d={pathOf(STEM)} />
-        <path className="hg-draw" style={{ ["--d" as string]: "0.35s" }} pathLength={1} d={pathOf(ARM)} />
-        <path className="hg-draw" style={{ ["--d" as string]: "0.35s" }} pathLength={1} d={pathOf(LEG)} />
+      <g className="hg-pop" style={{ ["--d" as string]: "0.15s" }}>
+        <g transform="translate(90 135.25) scale(0.9836)">
+          <g transform="translate(0,213) scale(0.1,-0.1)" fill="var(--color-fg)" stroke="none">
+            {MARK_PATHS.map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </g>
+        </g>
       </g>
-
-      {/* Ticks mark the three points that define the mark: where the stem
-          starts, where the arm and leg meet it, and where each ends. */}
-      <Tick x={170} y={110} angle={0} d="0.75s" />
-      <Tick x={170} y={260} angle={45} d="0.85s" />
-      <Tick x={320} y={110} angle={90} d="0.95s" />
-      <Tick x={330} y={370} angle={90} d="1.05s" />
     </svg>
   );
 }
