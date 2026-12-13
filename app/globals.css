@@ -319,15 +319,7 @@
     animation: page-in 320ms var(--ease-out) backwards;
   }
 
-  /* Hero mark: a single, restrained stroke reveal. No pulsing, no glow. */
-  @keyframes draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
+  /* Hero mark: one restrained reveal. No pulsing, no glow. */
   @keyframes mark-in {
     from {
       opacity: 0;
@@ -336,12 +328,23 @@
       opacity: 1;
     }
   }
-  .hg-draw {
-    stroke-dasharray: 1;
-    animation: draw 1s var(--ease-out) var(--d, 0s) both;
+  @keyframes mark-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.88);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
   .hg-fade {
     animation: mark-in 0.6s var(--ease-out) var(--d, 0s) both;
+  }
+  .hg-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mark-pop 0.7s var(--ease-out) var(--d, 0s) both;
   }
 
   /* Division motifs: one shared, flat line-art language. No node dots,
@@ -375,8 +378,8 @@
   .page-enter {
     animation: fade-in 200ms ease backwards;
   }
-  .hg-draw,
-  .hg-fade {
+  .hg-fade,
+  .hg-pop {
     animation: none;
   }
   .theme-transition,
