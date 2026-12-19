@@ -328,23 +328,23 @@
       opacity: 1;
     }
   }
-  @keyframes mark-pop {
+  @keyframes mark-slide {
     from {
       opacity: 0;
-      transform: scale(0.88);
+      transform: translate(var(--tx, 0), var(--ty, 0));
     }
     to {
       opacity: 1;
-      transform: scale(1);
+      transform: translate(0, 0);
     }
   }
   .hg-fade {
     animation: mark-in 0.6s var(--ease-out) var(--d, 0s) both;
   }
-  .hg-pop {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: mark-pop 0.7s var(--ease-out) var(--d, 0s) both;
+  /* Each facet of the mark settles into place from its own direction, one
+     after another — the filled-shape equivalent of a line drawing itself. */
+  .hg-slide {
+    animation: mark-slide 0.55s var(--ease-out) var(--d, 0s) both;
   }
 
   /* Division motifs: one shared, flat line-art language. No node dots,
@@ -379,7 +379,7 @@
     animation: fade-in 200ms ease backwards;
   }
   .hg-fade,
-  .hg-pop {
+  .hg-slide {
     animation: none;
   }
   .theme-transition,
